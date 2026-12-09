@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function ok() { return request.auth != null; }
+    function adm() {
+      return ok()
+        && get(/databases/$(db)/documents/users/$(request.auth.uid)).data.role == 'admin'
+        && get(/databases/$(db)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+    // A cashier = anonymous session whose 'cashiers' doc points to a code that still exists
+    function cash() {
+      return ok()
+        && exists(/databases/$(db)/documents/cashiers/$(request.auth.uid))
+        && exists(/databases/$(db)/documents/codes/$(get(/databases/$(db)/documents/cashiers/$(request.auth.uid)).data.code));
+    }
+    function staff() { return adm() || cash(); }
+    function wid() { return get(/databases/$(db)/documents/cashiers/$(request.auth.uid)).data.workerId; }
+
+    match /users/{u} {
+      allow read: if ok() && (request.auth.uid == u || adm());
+      allow write: if adm();
+    }
+    // Cashier codes: set by the admin only. A cashier proves the code by creating his own 'cashiers' doc.
+    match /codes/{c} {
+      allow get: if ok();
+      allow list, write: if adm();
+    }
+    match /cashiers/{u} {
+      allow read: if ok() && (request.auth.uid == u || adm());
+      allow create, update: if ok() && request.auth.uid == u
+        && exists(/databases/$(db)/documents/codes/$(request.resource.data.code))
+        && get(/databases/$(db)/documents/codes/$(request.resource.data.code)).data.workerId == request.resource.data.workerId;
+      allow delete: if ok() && (request.auth.uid == u || adm());
+    }
+    // Visitors (no login) can view products and the debt list
+    match /inv/{i} {
+      allow read: if true;
+      allow create, delete: if adm();
+      allow update: if adm() || (cash()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock'])
+        && request.resource.data.stock >= 0);
+    }
+    match /orders/{o} {
+      allow read: if staff();
+      allow create: if staff() && request.resource.data.createdBy == request.auth.uid;
+      allow update, delete: if adm();
+    }
+    match /counters/{c} {
+      allow read: if staff();
+      allow write: if adm() || (cash() && request.resource.data.n is int
+        && request.resource.data.n == (resource == null ? 1 : resource.data.n + 1));
+    }
+    match /deon/{d} {
+      allow read: if true;
+      allow create: if staff() && request.resource.data.createdBy == request.auth.uid;
+      allow update: if adm() || (cash()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['name','amount','date','prevAmount','prevName','editedBy','editedByName','editedAt'])
+        && request.resource.data.editedBy == request.auth.uid);
+      allow delete: if staff();
+    }
+    match /deonDeleted/{d} {
+      allow create: if staff() && request.resource.data.deletedBy == request.auth.uid;
+      allow read, update, delete: if adm();
+    }
+    match /duties/{d} {
+      allow read: if adm() || (cash() && resource.data.workerId == wid());
+      allow write: if adm();
+    }
+  }
+}
