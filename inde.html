@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tala Al Alia</title>
+<style>
+:root{--g:#0B6B3A;--bg:#F4F6F2;--b:#dfe5dc;--m:#6b7280;--r:#c0392b}
+*{box-sizing:border-box;margin:0}body{font-family:Tahoma,"Segoe UI","Noto Nastaliq Urdu",system-ui,sans-serif;background:var(--bg);color:#222;padding-bottom:40px}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+header{position:sticky;top:0;z-index:10;background:var(--g);color:#fff;display:flex;align-items:center;gap:8px;padding:10px 12px}header b{flex:1}
+.hb{background:#ffffff30;color:#fff;border-radius:10px;padding:8px 12px}
+main{max-width:980px;margin:auto;padding:12px}
+.bt{background:var(--g);color:#fff;border-radius:12px;min-height:48px;padding:0 16px;font-weight:700}.bt.g{background:#e8ece5;color:#222}.bt.r{background:var(--r)}.bt.s{min-height:36px;padding:0 10px;font-size:.82rem}
+.cd{background:#fff;border:1px solid var(--b);border-radius:16px;padding:14px;margin-bottom:12px;line-height:1.8}
+.tb{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--b)}.tb button{white-space:nowrap;background:#f1f4ee;border-radius:99px;padding:10px 16px;font-weight:600}.tb .on{background:var(--g);color:#fff}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.st{background:#fff;border:1px solid var(--b);border-radius:16px;padding:14px}.st small{color:var(--m);display:block}.st b{font-size:1.1rem;color:var(--g)}.st.big{background:var(--g)}.st.big small,.st.big b{color:#fff}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}th{background:var(--g);color:#fff;padding:9px 6px}td{border:1px solid var(--b);padding:8px 6px;text-align:center}td.n{text-align:start}td.ac{white-space:nowrap}
+.mu{color:var(--m)}.rw{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.er{background:#fde8e7;color:#c0392b;border-radius:12px;padding:10px;margin:10px 0;font-weight:600}.bd{padding:2px 10px;border-radius:99px;font-size:.75rem;font-weight:700;background:#e3f6ea;color:#0a5a2c}.bd.off{background:#fde8e7;color:#c0392b}
+.mo{position:fixed;inset:0;background:#0009;z-index:50;display:grid;place-items:center;padding:14px;overflow:auto}.bx{background:#fff;border-radius:18px;padding:18px;width:min(420px,100%);max-height:92vh;overflow:auto}
+.bx label{display:block;margin:10px 0 4px;color:var(--m);font-size:.85rem}.bx input,.bx select{width:100%;height:46px;border:1px solid var(--b);border-radius:12px;padding:0 12px;background:#fff}
+.lg{max-width:360px;margin:10vh auto;background:#fff;border:1px solid var(--b);border-radius:20px;padding:24px;display:grid;gap:12px;text-align:center}.lg .ic{font-size:3rem}.lg input{height:50px;border:1px solid var(--b);border-radius:12px;padding:0 14px;text-align:center;font-size:1.1rem}
+.lg #lt{background:none;color:var(--g);font-weight:700}
+.sw{position:relative;display:inline-block;width:46px;height:26px}.sw input{display:none}.sw i{position:absolute;inset:0;border-radius:99px;background:#cfd6cb;transition:.2s}.sw i:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+i{background:var(--g)}.sw input:checked+i:after{inset-inline-start:23px}
+#ts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:12px;z-index:99;display:none;max-width:90%}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="md"></div><div id="ts"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signInAnonymously,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,setDoc,addDoc,updateDoc,deleteDoc,onSnapshot,query,where,serverTimestamp,writeBatch} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const FIREBASE_CONFIG={apiKey:"AIzaSyDRAjxyKvnFzq96_ilBMofHHFLgr6RPsHs",authDomain:"trust-shopping-a9773.firebaseapp.com",projectId:"trust-shopping-a9773",appId:"1:268870171492:web:171097634e92b3c36ad871"};
+const fapp=initializeApp(FIREBASE_CONFIG),auth=getAuth(fapp),db=getFirestore(fapp);
+const ADMIN_URL=()=>/[?&]admin123/.test(location.search);
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L=localStorage.tL||'ar',ADM=ADMIN_URL(),me=null,T='sum',ST='dash',CUR=null,MSG='',LG=0,STORES=[],USERS=[],DATA={},un=[],ds={};
+const b=(a,u)=>L=='ar'?a:u,today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const m=n=>(+n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+b('ر.س','ریال');
+const toast=t=>{const e=$('#ts');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',Math.max(2800,t.length*80))};
+const num=v=>Number.isFinite(v)&&v>=0,D=s=>DATA[s]||(DATA[s]={sales:[],exp:[],debts:[]}),sum=a=>a.reduce((t,x)=>t+(+x.amount||0),0);
+function modal(h){$('#md').innerHTML=`<div class="mo"><div class="bx">${h}<div class="rw"><button class="bt g" id="fc">${b('إغلاق','بند کریں')}</button></div></div></div>`;$('#fc').onclick=()=>$('#md').innerHTML=''}
+function form(t,f,ok){$('#md').innerHTML=`<div class="mo"><div class="bx"><h3>${t}</h3>${f.map(x=>`<label>${x.l}</label>${x.t=='select'?`<select id="f_${x.k}">${x.o.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select>`:`<input id="f_${x.k}" type="${x.t||'text'}" ${x.t=='number'?'step="any" inputmode="decimal"':''} ${x.n?'inputmode="numeric" maxlength="4"':''} value="${esc(x.v??'')}" autocomplete="off">`}`).join('')}<div class="rw"><button class="bt" id="fo">${b('حفظ','محفوظ کریں')}</button><button class="bt g" id="fc">${b('إلغاء','منسوخ')}</button></div></div></div>`;
+ $('#fc').onclick=()=>$('#md').innerHTML='';
+ $('#fo').onclick=async()=>{const v={};f.forEach(x=>{const e=$('#f_'+x.k);v[x.k]=x.t=='number'?(e.value===''?NaN:parseFloat(e.value)):e.value.trim()});try{if(await ok(v)!==false)$('#md').innerHTML=''}catch(e){err(e)}}}
+function err(e){console.error(e);
+ if(e&&e.code=='permission-denied'){
+  if(me&&me.adm){const em=String(me.name).toLowerCase();modal(`<h3>⚠ ${b('لا توجد صلاحية','اجازت نہیں')}</h3><p>${b('بريدك','آپ کا ای میل')}: <b>${esc(em)}</b></p><p style="margin:8px 0">${b('ضع هذا السطر في firestore.rules ثم Publish','یہ لائن firestore.rules میں رکھیں اور Publish کریں')}:</p><code style="display:block;direction:ltr;text-align:left;background:#f1f4ee;padding:10px;border-radius:10px;word-break:break-all;user-select:all">function adm() { return ok() &amp;&amp; request.auth.token.email in ['${esc(em)}']; }</code>`);return}
+  if(me&&me.c){MSG=b('هذا الفرع موقوف أو تغيّر رمزك، سجّل الدخول من جديد','یہ دکان بند ہے یا آپ کا کوڈ بدل گیا ہے، دوبارہ لاگ اِن کریں');out();return}}
+ toast(b('حدث خطأ، حاول مرة أخرى','خرابی ہوئی، دوبارہ کوشش کریں'))}
+function out(){if(me&&me.c)deleteDoc(doc(db,'cashiers',me.uid)).catch(()=>{});signOut(auth)}
+
+/* ---------- auth ---------- */
+onAuthStateChanged(auth,async u=>{if(u&&u.isAnonymous&&LG)return;un.forEach(f=>f());un=[];ds={};DATA={};STORES=[];USERS=[];me=null;CUR=null;
+ if(!u){ADM=ADMIN_URL();draw();return}
+ if(u.isAnonymous){let c=null;try{const s=await getDoc(doc(db,'cashiers',u.uid));c=s.exists()?s.data():null}catch(e){}
+  if(c&&c.storeId){ADM=false;me={uid:u.uid,adm:false,c:true,sid:c.storeId,name:c.workerName||'Cashier'};CUR=c.storeId;ST='dash';listen();draw()}else draw();return}
+ if(!ADM){MSG=b('هذا الحساب غير مخصص لدخول الكاشير','یہ اکاؤنٹ کیشیئر لاگ اِن کے لیے نہیں ہے');await signOut(auth);return}
+ me={uid:u.uid,adm:true,c:false,name:u.email};T='sum';listen();draw()});
+async function cashLogin(code){if(!/^\d{4}$/.test(code))return toast(b('أدخل رمزاً من 4 أرقام','4 ہندسوں کا کوڈ درج کریں'));LG=1;const fresh=!auth.currentUser;
+ try{const u=auth.currentUser||(await signInAnonymously(auth)).user,cs=await getDoc(doc(db,'codes',code));if(!cs.exists())throw 0;const w=cs.data();
+  await setDoc(doc(db,'cashiers',u.uid),{code,workerId:w.workerId,storeId:w.storeId,workerName:w.workerName||''});
+  const st=await getDoc(doc(db,'stores',w.storeId));if(!st.exists()||st.data().isActive!==true)throw 1;
+  un.forEach(f=>f());un=[];ds={};DATA={};MSG='';me={uid:u.uid,adm:false,c:true,sid:w.storeId,name:w.workerName||'Cashier'};CUR=w.storeId;ST='dash';LG=0;listen();draw()}
+ catch(e){LG=0;if(auth.currentUser)deleteDoc(doc(db,'cashiers',auth.currentUser.uid)).catch(()=>{});toast(e===1?b('هذا الفرع موقوف','یہ دکان بند ہے'):b('الرمز غير صحيح','کوڈ غلط ہے'));if(fresh)signOut(auth).catch(()=>{})}}
+function subStore(sid){if(ds[sid])return;ds[sid]=1;const d=D(sid);[['sales','sales'],['expenses','exp'],['debts','debts']].forEach(([c,k])=>un.push(onSnapshot(query(collection(db,c),where('storeId','==',sid)),s=>{d[k]=s.docs.map(x=>({id:x.id,...x.data()}));draw()},err)))}
+function listen(){if(me.adm){un.push(onSnapshot(collection(db,'stores'),s=>{STORES=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,c)=>String(a.name).localeCompare(String(c.name)));STORES.forEach(x=>subStore(x.id));draw()},err));un.push(onSnapshot(collection(db,'users'),s=>{USERS=s.docs.map(x=>({id:x.id,...x.data()}));draw()},err))}
+ else{un.push(onSnapshot(doc(db,'stores',me.sid),s=>{STORES=s.exists()?[{id:s.id,...s.data()}]:[];draw()},err));subStore(me.sid)}}
+function stats(sid){const d=D(sid),t=today(),mo=t.slice(0,7),mon=a=>a.filter(x=>String(x.date).slice(0,7)==mo);return{day:sum(d.sales.filter(x=>x.date==t)),mon:sum(mon(d.sales)),expM:sum(mon(d.exp)),cash:sum(d.sales.filter(x=>x.method=='cash'))-sum(d.exp),debt:sum(d.debts)}}
+
+/* ---------- views ---------- */
+function draw(){const a=$('#app');
+ if(!me){a.innerHTML=`${MSG?`<div class="er" style="max-width:360px;margin:20px auto">${esc(MSG)}</div>`:''}<div class="lg"><div class="ic">🏪</div><h2>Tala Al Alia</h2><p class="mu">${ADM?b('دخول المدير','ایڈمن لاگ اِن'):b('دخول الكاشير','کیشیئر لاگ اِن')}</p>${ADM?`<input id="le" type="email" placeholder="${b('البريد الإلكتروني','ای میل')}" autocomplete="username"><input id="lp" type="password" placeholder="${b('كلمة المرور','پاس ورڈ')}" autocomplete="current-password">`:`<input id="lp" type="password" inputmode="numeric" maxlength="4" placeholder="${b('رمز الدخول (4 أرقام)','لاگ اِن کوڈ (4 ہندسے)')}" autocomplete="off">`}<button class="bt" id="lb">${b('دخول','لاگ اِن')}</button><button id="lt">${b('اردو','عربي')}</button></div>`;return}
+ const st=CUR?STORES.find(x=>x.id==CUR):null,home=me.adm&&!CUR;
+ const nav=home?[['sum',b('ملخص الفروع','تمام دکانوں کا خلاصہ')],['stores',b('الفروع والكاشير','دکانیں اور کیشیئر')]]:[['dash',b('الرئيسية','مرکزی')],['sales',b('المبيعات','فروخت')],['exp',b('المصروفات','اخراجات')],['debts',b('الديون','ادھار')]],cur=home?T:ST;
+ a.innerHTML=`<header>${me.adm&&CUR?'<button class="hb" id="bk">↩</button>':''}<b>🏪 Tala Al Alia${st?' · '+esc(st.name):''}</b><button class="hb" id="lt">🌐 ${b('اردو','عربي')}</button><button class="hb" id="lo">${b('خروج','لاگ آؤٹ')}</button></header><nav class="tb">${nav.map(t=>`<button class="${cur==t[0]?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join('')}</nav><main>${home?(T=='sum'?summary():storesPage()):storeView(st)}</main>`}
+function cardsOf(s){return `<div class="gr"><div class="st"><small>${b('مبيعات اليوم','آج کی فروخت')}</small><b>${m(s.day)}</b></div><div class="st"><small>${b('مبيعات الشهر','اس مہینے کی فروخت')}</small><b>${m(s.mon)}</b></div><div class="st"><small>${b('مصروفات الشهر','اس مہینے کے اخراجات')}</small><b>${m(s.expM)}</b></div><div class="st"><small>${b('رصيد الصندوق','کیش بیلنس')}</small><b>${m(s.cash)}</b></div><div class="st"><small>${b('إجمالي الديون','کل ادھار')}</small><b>${m(s.debt)}</b></div></div>`}
+function summary(){if(!STORES.length)return `<div class="cd">${b('لا توجد فروع بعد','ابھی کوئی دکان نہیں')}<div class="rw"><button class="bt" data-a="seed">${b('إنشاء الفروع الثلاثة','تینوں دکانیں بنائیں')}</button></div></div>`;
+ const all=STORES.map(x=>stats(x.id)),t=k=>all.reduce((s,x)=>s+x[k],0);
+ return `<div class="cd"><b>${b('إجمالي كل الفروع','تمام دکانوں کا مجموعہ')}</b>${cardsOf({day:t('day'),mon:t('mon'),expM:t('expM'),cash:t('cash'),debt:t('debt')})}</div>`+STORES.map((x,i)=>`<div class="cd"><div class="th"><b>🏪 ${esc(x.name)}</b><span class="bd ${x.isActive?'':'off'}">${x.isActive?b('مفعّل','فعال'):b('موقوف','بند')}</span></div><p class="mu">${esc(x.location||'')} ${esc(x.phone||'')}</p>${cardsOf(all[i])}<button class="bt s" data-a="open|${x.id}">${b('فتح الفرع','دکان کھولیں')}</button></div>`).join('')}
+function storesPage(){return `<div class="rw"><button class="bt" data-a="stAdd">+ ${b('إضافة بقالة','نئی دکان')}</button>${STORES.length?'':`<button class="bt g" data-a="seed">${b('إنشاء الفروع الثلاثة','تینوں دکانیں بنائیں')}</button>`}</div>`+STORES.map(x=>`<div class="cd"><div class="th"><b>🏪 ${esc(x.name)}</b><label class="sw"><input type="checkbox" data-act="${x.id}" ${x.isActive?'checked':''}><i></i></label></div><p class="mu">${esc(x.location||'')} · ${esc(x.phone||'')}</p><div class="rw"><button class="bt s" data-a="open|${x.id}">${b('فتح','کھولیں')}</button><button class="bt s g" data-a="stEd|${x.id}">${b('تعديل','ترمیم')}</button><button class="bt s g" data-a="cAdd|${x.id}">+ ${b('كاشير','کیشیئر')}</button></div><div class="tw"><table><tr><th>${b('الكاشير','کیشیئر')}</th><th>${b('الرمز','کوڈ')}</th><th></th></tr>${USERS.filter(u=>u.storeId==x.id).map(u=>`<tr><td class="n">${esc(u.name)}</td><td><b>${esc(u.cashCode)}</b></td><td class="ac"><button class="bt s g" data-a="cCode|${u.id}">${b('تغيير الرمز','کوڈ بدلیں')}</button> <button class="bt s r" data-a="cDel|${u.id}">🗑</button></td></tr>`).join('')||`<tr><td colspan="3">${b('لا يوجد كاشير','کوئی کیشیئر نہیں')}</td></tr>`}</table></div></div>`).join('')}
+function storeView(st){if(!st)return `<p class="mu">${b('جارٍ التحميل...','لوڈ ہو رہا ہے...')}</p>`;const d=D(st.id),s=stats(st.id),by=x=>esc(x.createdByName||''),rev=a=>[...a].sort((p,q)=>String(q.date).localeCompare(String(p.date))).slice(0,200);
+ const warn=st.isActive?'':`<div class="er">${b('هذا الفرع موقوف','یہ دکان بند ہے')}</div>`,delb=(k,x)=>me.adm?`<td><button class="bt s r" data-a="del|${k}|${x.id}">🗑</button></td>`:'',dh=me.adm?'<th></th>':'';
+ if(ST=='dash')return warn+cardsOf(s);
+ if(ST=='sales')return warn+`<button class="bt" data-a="sAdd">+ ${b('إضافة بيع','فروخت درج کریں')}</button><div class="cd tw" style="margin-top:10px"><table><tr><th>${b('التاريخ','تاریخ')}</th><th>${b('المبلغ','رقم')}</th><th>${b('الدفع','ادائیگی')}</th><th>${b('ملاحظة','نوٹ')}</th><th>${b('بواسطة','از')}</th>${dh}</tr>${rev(d.sales).map(x=>`<tr><td>${esc(x.date)}</td><td><b>${m(x.amount)}</b></td><td>${x.method=='cash'?b('نقدي','نقد'):b('شبكة','کارڈ')}</td><td>${esc(x.note||'')}</td><td>${by(x)}</td>${delb('sales',x)}</tr>`).join('')||`<tr><td colspan="6">${b('لا توجد بيانات','کوئی ڈیٹا نہیں')}</td></tr>`}</table></div>`;
+ if(ST=='exp')return warn+`<button class="bt" data-a="eAdd">+ ${b('إضافة مصروف','خرچ درج کریں')}</button><div class="cd tw" style="margin-top:10px"><table><tr><th>${b('التاريخ','تاریخ')}</th><th>${b('المبلغ','رقم')}</th><th>${b('البيان','تفصیل')}</th><th>${b('بواسطة','از')}</th>${dh}</tr>${rev(d.exp).map(x=>`<tr><td>${esc(x.date)}</td><td><b>${m(x.amount)}</b></td><td class="n">${esc(x.note||'')}</td><td>${by(x)}</td>${delb('expenses',x)}</tr>`).join('')||`<tr><td colspan="5">${b('لا توجد بيانات','کوئی ڈیٹا نہیں')}</td></tr>`}</table></div>`;
+ return warn+`<button class="bt" data-a="dAdd">+ ${b('إضافة دين','ادھار درج کریں')}</button><div class="cd tw" style="margin-top:10px"><table><tr><th>${b('الاسم','نام')}</th><th>${b('المبلغ','رقم')}</th><th>${b('التاريخ','تاریخ')}</th><th>${b('ملاحظة','نوٹ')}</th><th></th></tr>${rev(d.debts).map(x=>`<tr><td class="n">${esc(x.name)}</td><td><b>${m(x.amount)}</b></td><td>${esc(x.date)}</td><td>${esc(x.note||'')}</td><td class="ac"><button class="bt s g" data-a="dEd|${x.id}">✎ ${b('المبلغ','رقم')}</button>${me.adm?` <button class="bt s r" data-a="del|debts|${x.id}">🗑</button>`:''}</td></tr>`).join('')||`<tr><td colspan="5">${b('لا توجد بيانات','کوئی ڈیٹا نہیں')}</td></tr>`}</table></div>`}
+
+/* ---------- actions ---------- */
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='lp')$('#lb').click()});
+document.addEventListener('change',async e=>{const id=e.target.dataset&&e.target.dataset.act;if(!id||!me||!me.adm)return;try{await updateDoc(doc(db,'stores',id),{isActive:e.target.checked})}catch(x){err(x)}});
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id=='lt'){L=L=='ar'?'ur':'ar';localStorage.tL=L;draw();return}
+ if(t.id=='lb'){MSG='';if(ADM){try{await signInWithEmailAndPassword(auth,$('#le').value.trim(),$('#lp').value)}catch(x){toast(b('بيانات الدخول غير صحيحة','لاگ اِن معلومات غلط ہیں'))}}else cashLogin($('#lp').value.trim());return}
+ if(t.id=='lo'){MSG='';out();return}
+ if(t.id=='bk'){CUR=null;T='sum';draw();return}
+ const d=t.dataset;if(d.t){me.adm&&!CUR?T=d.t:ST=d.t;draw();return}if(!d.a||!me)return;const[a,x,y]=d.a.split('|'),S=CUR;
+ const base=()=>({storeId:CUR,createdBy:me.uid,createdByName:me.name,createdAt:serverTimestamp()}),dt={k:'d',l:b('التاريخ','تاریخ'),t:'date',v:today()},am={k:'a',l:b('المبلغ','رقم'),t:'number'},nt={k:'o',l:b('ملاحظة','نوٹ')};
+ const okA=v=>Number.isFinite(v.a)&&v.a>0||(toast(b('أدخل مبلغاً صحيحاً','درست رقم درج کریں')),false);
+ try{
+ if(a=='open'){CUR=x;ST='dash';draw()}
+ else if(a=='seed'&&me.adm){const bt=writeBatch(db);['Tala Al Alia 1','Tala Al Alia 2','Tala Al Alia 3'].forEach(n=>bt.set(doc(collection(db,'stores')),{name:n,location:'',phone:'',isActive:true,createdAt:serverTimestamp()}));await bt.commit()}
+ else if(a=='stAdd'||a=='stEd'){const s=a=='stEd'?STORES.find(z=>z.id==x):{};form(b('بقالة','دکان'),[{k:'n',l:b('الاسم','نام'),v:s.name},{k:'l',l:b('الموقع','مقام'),v:s.location},{k:'p',l:b('الهاتف','فون'),v:s.phone}],v=>{if(!v.n)return toast(b('أدخل الاسم','نام درج کریں'))&&false;const o={name:v.n,location:v.l,phone:v.p};return a=='stEd'?updateDoc(doc(db,'stores',x),o):addDoc(collection(db,'stores'),{...o,isActive:true,createdAt:serverTimestamp()})})}
+ else if(a=='cAdd')form(b('إضافة كاشير','کیشیئر شامل کریں'),[{k:'n',l:b('اسم الكاشير','کیشیئر کا نام')},{k:'c',l:b('رمز من 4 أرقام','4 ہندسوں کا کوڈ'),n:1}],async v=>{if(!v.n||!/^\d{4}$/.test(v.c))return toast(b('الاسم ورمز من 4 أرقام مطلوبان','نام اور 4 ہندسوں کا کوڈ ضروری ہیں'))&&false;if((await getDoc(doc(db,'codes',v.c))).exists())return toast(b('هذا الرمز مستخدم','یہ کوڈ پہلے سے استعمال میں ہے'))&&false;const u=doc(collection(db,'users')),bt=writeBatch(db);bt.set(u,{name:v.n,role:'cashier',storeId:x,cashCode:v.c});bt.set(doc(db,'codes',v.c),{code:v.c,workerId:u.id,storeId:x,workerName:v.n});await bt.commit()})
+ else if(a=='cCode'){const u=USERS.find(z=>z.id==x);form(b('تغيير الرمز','کوڈ بدلیں')+' - '+esc(u.name),[{k:'c',l:b('الرمز الجديد (4 أرقام)','نیا کوڈ (4 ہندسے)'),n:1,v:u.cashCode}],async v=>{if(!/^\d{4}$/.test(v.c))return toast(b('4 أرقام فقط','صرف 4 ہندسے'))&&false;if(v.c!=u.cashCode&&(await getDoc(doc(db,'codes',v.c))).exists())return toast(b('هذا الرمز مستخدم','یہ کوڈ پہلے سے استعمال میں ہے'))&&false;const bt=writeBatch(db);if(v.c!=u.cashCode)bt.delete(doc(db,'codes',u.cashCode));bt.set(doc(db,'codes',v.c),{code:v.c,workerId:u.id,storeId:u.storeId,workerName:u.name});bt.update(doc(db,'users',u.id),{cashCode:v.c});await bt.commit()})}
+ else if(a=='cDel'){const u=USERS.find(z=>z.id==x);if(!confirm(b('حذف هذا الكاشير؟','اس کیشیئر کو حذف کریں؟')))return;const bt=writeBatch(db);bt.delete(doc(db,'codes',u.cashCode));bt.delete(doc(db,'users',u.id));await bt.commit()}
+ else if(a=='sAdd')form(b('إضافة بيع','فروخت درج کریں'),[am,{k:'m',l:b('الدفع','ادائیگی'),t:'select',o:[['cash',b('نقدي','نقد')],['net',b('شبكة','کارڈ')]]},dt,nt],v=>{if(!okA(v))return false;return addDoc(collection(db,'sales'),{...base(),amount:v.a,method:v.m,date:v.d||today(),note:v.o})})
+ else if(a=='eAdd')form(b('إضافة مصروف','خرچ درج کریں'),[am,dt,{k:'o',l:b('البيان','تفصیل')}],v=>{if(!okA(v))return false;return addDoc(collection(db,'expenses'),{...base(),amount:v.a,date:v.d||today(),note:v.o})})
+ else if(a=='dAdd')form(b('إضافة دين','ادھار درج کریں'),[{k:'n',l:b('اسم العميل','گاہک کا نام')},am,dt,nt],v=>{if(!v.n)return toast(b('أدخل الاسم','نام درج کریں'))&&false;if(!okA(v))return false;return addDoc(collection(db,'debts'),{...base(),name:v.n,amount:v.a,date:v.d||today(),note:v.o})})
+ else if(a=='dEd'){const q=D(S).debts.find(z=>z.id==x);form(b('تعديل المبلغ','رقم تبدیل کریں')+' - '+esc(q.name),[{...am,v:q.amount}],v=>{if(!num(v.a))return toast(b('أدخل مبلغاً صحيحاً','درست رقم درج کریں'))&&false;return updateDoc(doc(db,'debts',x),{amount:v.a,date:today(),prevAmount:q.amount??null,editedBy:me.uid,editedByName:me.name,editedAt:serverTimestamp()})})}
+ else if(a=='del'&&me.adm){if(confirm(b('هل أنت متأكد؟','کیا آپ کو یقین ہے؟')))await deleteDoc(doc(db,x,y))}
+ }catch(z){err(z)}});
+</script>
+</body>
+</html>
