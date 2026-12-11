@@ -1,0 +1,108 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function ok() { return request.auth != null; }
+    // ADMIN = your email/password account. Put YOUR admin email (lowercase) between the quotes.
+    function adm() { return ok() && request.auth.token.email in ['PUT-YOUR-ADMIN-EMAIL@example.com']; }
+    function sess() { return get(/databases/$(db)/documents/cashiers/$(request.auth.uid)).data; }
+    // Cashier = anonymous session whose code still exists (and, for multi-store, still points to the same store)
+    function cash() {
+      return ok()
+        && exists(/databases/$(db)/documents/cashiers/$(request.auth.uid))
+        && exists(/databases/$(db)/documents/codes/$(sess().code))
+        && get(/databases/$(db)/documents/codes/$(sess().code)).data.workerId == sess().workerId;
+    }
+    // Multi-store: cashier of exactly this store, and the store is enabled
+    function mine(sid) {
+      return cash() && sess().storeId == sid
+        && get(/databases/$(db)/documents/codes/$(sess().code)).data.storeId == sid
+        && get(/databases/$(db)/documents/stores/$(sid)).data.isActive == true;
+    }
+    function wid() { return sess().workerId; }
+    function fl(k) { return get(/databases/$(db)/documents/settings/main).data[k] == true; }
+    function ks() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    /* ===== NEW: multi-store ===== */
+    match /stores/{s} {
+      allow read: if adm() || mine(s);
+      allow write: if adm();
+    }
+    match /sales/{id} {
+      allow read: if adm() || mine(resource.data.storeId);
+      allow create: if adm() || (mine(request.resource.data.storeId) && request.resource.data.createdBy == request.auth.uid);
+      allow update, delete: if adm();
+    }
+    match /expenses/{id} {
+      allow read: if adm() || mine(resource.data.storeId);
+      allow create: if adm() || (mine(request.resource.data.storeId) && request.resource.data.createdBy == request.auth.uid);
+      allow update, delete: if adm();
+    }
+    match /debts/{id} {
+      allow read: if adm() || mine(resource.data.storeId);
+      allow create: if adm() || (mine(request.resource.data.storeId) && request.resource.data.createdBy == request.auth.uid);
+      allow update: if adm() || (mine(resource.data.storeId)
+        && request.resource.data.storeId == resource.data.storeId
+        && ks().hasOnly(['amount','date','prevAmount','editedBy','editedByName','editedAt'])
+        && request.resource.data.editedBy == request.auth.uid);
+      allow delete: if adm();
+    }
+
+    /* ===== shared by old and new ===== */
+    match /users/{u} { allow read, write: if adm(); }
+    match /codes/{c} {
+      allow get: if ok();
+      allow list, write: if adm();
+    }
+    match /cashiers/{u} {
+      allow read: if ok() && (request.auth.uid == u || adm());
+      allow create, update: if ok() && request.auth.uid == u
+        && exists(/databases/$(db)/documents/codes/$(request.resource.data.code))
+        && get(/databases/$(db)/documents/codes/$(request.resource.data.code)).data.workerId == request.resource.data.workerId
+        && (!('storeId' in get(/databases/$(db)/documents/codes/$(request.resource.data.code)).data)
+            || get(/databases/$(db)/documents/codes/$(request.resource.data.code)).data.storeId == request.resource.data.storeId);
+      allow delete: if ok() && (request.auth.uid == u || adm());
+    }
+
+    /* ===== OLD single-store app (unchanged, so it keeps working) ===== */
+    match /settings/{s} {
+      allow read: if ok();
+      allow write: if adm();
+    }
+    match /inv/{i} {
+      allow read: if true;
+      allow create, delete: if adm();
+      allow update: if adm() || (cash() && fl('sell') && ks().hasOnly(['stock']) && request.resource.data.stock >= 0);
+    }
+    match /orders/{o} {
+      allow read: if adm() || (cash() && fl('viewSales'));
+      allow create: if (adm() || (cash() && fl('sell'))) && request.resource.data.createdBy == request.auth.uid;
+      allow update, delete: if adm();
+    }
+    match /counters/{c} {
+      allow read: if adm() || (cash() && fl('sell'));
+      allow write: if adm() || (cash() && fl('sell') && request.resource.data.n is int
+        && request.resource.data.n == (resource == null ? 1 : resource.data.n + 1));
+    }
+    // Debts: anyone can read. Admin and any logged-in cashier can add / edit / delete.
+    match /deon/{d} {
+      allow read: if true;
+      allow create: if (adm() || cash()) && request.resource.data.createdBy == request.auth.uid;
+      allow update: if adm() || (cash() && request.resource.data.editedBy == request.auth.uid
+        && ks().hasOnly(['name','amount','date','note','prevAmount','prevName','editedBy','editedByName','editedAt']));
+      allow delete: if adm() || cash();
+    }
+    match /deonDeleted/{d} {
+      allow create: if (adm() || cash()) && request.resource.data.deletedBy == request.auth.uid;
+      allow read, update, delete: if adm();
+    }
+    // Public list of cashier NAMES only (no codes), kept in sync by the admin
+    match /cashierList/{c} {
+      allow read: if true;
+      allow write: if adm();
+    }
+    match /duties/{d} {
+      allow read: if adm() || (cash() && fl('viewDuty') && resource.data.workerId == wid());
+      allow write: if adm();
+    }
+  }
+}
