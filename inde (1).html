@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>تلال العالية - الديون</title>
+<style>
+:root{--g:#0B6B3A;--g2:#e3f1e8;--bg:#F4F6F2;--b:#dfe5dc;--m:#6b7280;--r:#c0392b}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{font-size:17px}body{font-family:Tahoma,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:#1d2520;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+header{position:sticky;top:0;z-index:10;background:var(--g);color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.t{font-weight:800;font-size:1.2rem;flex:1;min-width:140px}.u{display:flex;align-items:center;gap:8px;font-weight:600}
+.h2{background:#fff;color:var(--g);border-radius:12px;min-height:46px;padding:0 16px;font-weight:800}
+main{max-width:760px;margin:auto;padding:12px}
+.bt{background:var(--g);color:#fff;border-radius:14px;min-height:56px;padding:0 18px;font-weight:800;font-size:1.05rem;width:100%}.bt.g{background:#e8ece5;color:#1d2520}.bt.r{background:var(--r)}.bt.s{min-height:46px;font-size:.92rem;padding:0 12px;width:auto}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.cd{background:#fff;border:1px solid var(--b);border-radius:18px;padding:14px;margin-bottom:12px}
+.th{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.th b{font-size:1.1rem}
+.en{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--b)}.en b{font-size:1.1rem;color:var(--g)}.en small{color:var(--m)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}.sq{width:100%;height:56px;border:1px solid var(--b);border-radius:14px;padding:0 16px;margin-bottom:12px;font-size:1rem}
+.lp{background:#fff;border-bottom:3px solid var(--g);padding:14px;display:grid;gap:10px;max-width:760px;margin:auto}
+.cell{background:var(--g2);color:var(--g);border-radius:14px;min-height:58px;font-weight:800;font-size:1.1rem;display:flex;justify-content:space-between;align-items:center;padding:0 18px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.nm{background:#f1f4ee;border:2px solid transparent;border-radius:14px;min-height:56px;font-weight:700}.nm.on{border-color:var(--g);background:var(--g2);color:var(--g)}
+.cg{display:grid;gap:10px}.cg input,.lg input{height:60px;border:2px solid var(--b);border-radius:14px;text-align:center;font-size:1.4rem;letter-spacing:.4em;padding:0 12px}
+.lg{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--b);border-radius:20px;padding:24px;display:grid;gap:12px;text-align:center}.lg input{letter-spacing:0;font-size:1rem}
+.tb{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--b)}.tb button{white-space:nowrap;background:#f1f4ee;border-radius:99px;min-height:46px;padding:0 18px;font-weight:700}.tb .on{background:var(--g);color:#fff}
+.er{background:#fde8e7;color:var(--r);border-radius:12px;padding:12px;font-weight:700}.mu{color:var(--m)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th{background:var(--g);color:#fff;padding:9px 6px}td{border:1px solid var(--b);padding:8px 6px;text-align:center}td.n{text-align:start}
+.mo{position:fixed;inset:0;background:#0009;z-index:50;display:grid;place-items:end center;padding:0;overflow:auto}.bx{background:#fff;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));width:min(560px,100%);max-height:92vh;overflow:auto}
+.bx label{display:block;margin:12px 0 4px;color:var(--m);font-size:.9rem}.bx input,.bx select{width:100%;height:56px;border:1px solid var(--b);border-radius:14px;padding:0 14px;background:#fff}.bx .row2{margin:14px 0 0}
+#ts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:14px;z-index:99;display:none;max-width:92%;text-align:center}
+@media(min-width:700px){.mo{place-items:center}.bx{border-radius:22px}}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="md"></div><div id="ts"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signInAnonymously,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,setDoc,addDoc,updateDoc,onSnapshot,query,serverTimestamp,writeBatch} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const FIREBASE_CONFIG={apiKey:"AIzaSyDRAjxyKvnFzq96_ilBMofHHFLgr6RPsHs",authDomain:"trust-shopping-a9773.firebaseapp.com",projectId:"trust-shopping-a9773",appId:"1:268870171492:web:171097634e92b3c36ad871"};
+const fapp=initializeApp(FIREBASE_CONFIG),auth=getAuth(fapp),db=getFirestore(fapp);
+const ADMIN_URL=()=>/[?&]admin123/.test(location.search);
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),enc=encodeURIComponent;
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const m=n=>(+n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ر.س';
+const byDate=(a,c)=>String(c.date).localeCompare(String(a.date));
+const VIS={r:'v',name:'زائر'};
+let ADM=ADMIN_URL(),me=VIS,LS=0,SEL=null,MSG='',SQ='',T='deon',LG=0,DEON=[],DEL=[],USERS=[],CL=[],un=[],UL=0,CLL=0;
+const can=()=>me&&me.r!='v';
+const toast=t=>{const e=$('#ts');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',Math.max(2800,t.length*80))};
+function form(t,f,ok){$('#md').innerHTML=`<div class="mo"><div class="bx"><h3>${t}</h3>${f.map(x=>`<label>${x.l}</label><input id="f_${x.k}" type="${x.t||'text'}" ${x.t=='number'?'step="any" inputmode="decimal"':''} ${x.n?'inputmode="numeric" maxlength="4"':''} ${x.dl?`list="dl_${x.k}"`:''} value="${esc(x.v??'')}" autocomplete="off">${x.dl?`<datalist id="dl_${x.k}">${x.dl.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`:''}`).join('')}<div class="row2"><button class="bt" id="fo">حفظ</button><button class="bt g" id="fc">إلغاء</button></div></div></div>`;
+ $('#fc').onclick=()=>$('#md').innerHTML='';
+ $('#fo').onclick=async()=>{const v={};f.forEach(x=>{const e=$('#f_'+x.k);v[x.k]=x.t=='number'?(e.value===''?NaN:parseFloat(e.value)):e.value.trim()});try{if(await ok(v)!==false)$('#md').innerHTML=''}catch(e){err(e)}}}
+function err(e){console.error(e);
+ if(e&&e.code=='permission-denied'){
+  if(me.r=='a'){const em=String(me.name).toLowerCase();$('#md').innerHTML=`<div class="mo"><div class="bx"><h3>⚠ لا توجد صلاحية</h3><p>بريدك الحالي: <b>${esc(em)}</b></p><p style="margin:8px 0">ضع هذا السطر في firestore.rules ثم اضغط Publish:</p><code style="display:block;direction:ltr;text-align:left;background:#f1f4ee;padding:10px;border-radius:10px;word-break:break-all;user-select:all">function adm() { return ok() &amp;&amp; request.auth.token.email in ['${esc(em)}']; }</code><div class="row2"><button class="bt g" id="fc">إغلاق</button></div></div></div>`;$('#fc').onclick=()=>$('#md').innerHTML='';return}
+  if(me.r=='c'){MSG='انتهت صلاحية دخولك أو تغيّر رمزك، سجّل الدخول من جديد';out();return}}
+ toast('حدث خطأ، حاول مرة أخرى')}
+function out(){if(me.r=='c'&&auth.currentUser)setDoc(doc(db,'cashiers',auth.currentUser.uid),{}).catch(()=>{});signOut(auth);me=VIS;LS=0;SEL=null}
+
+/* ---------- auth ---------- */
+onAuthStateChanged(auth,async u=>{if(u&&u.isAnonymous&&LG)return;
+ if(!u){me=ADM?null:VIS}
+ else if(u.isAnonymous){let c=null;try{const s=await getDoc(doc(db,'cashiers',u.uid));c=s.exists()?s.data():null}catch(e){}
+  if(c&&c.workerId){if(ADM){ADM=false;history.replaceState(null,'',location.pathname)}me={r:'c',uid:u.uid,wid:c.workerId,name:c.workerName||'كاشير'}}else me=ADM?null:VIS}
+ else{if(!ADM){MSG='هذا الحساب غير مخصص لدخول الكاشير';await signOut(auth);return}me={r:'a',uid:u.uid,name:u.email};T='deon'}
+ relisten();draw()});
+async function go(){const code=($('#cc')?$('#cc').value:'').trim(),w=CL.find(x=>x.id==SEL);
+ if(!w)return;if(!/^\d{4}$/.test(code)){MSG='أدخل الرمز المكوّن من 4 أرقام';draw();return}
+ LG=1;const fresh=!auth.currentUser;
+ try{const u=auth.currentUser||(await signInAnonymously(auth)).user,cs=await getDoc(doc(db,'codes',code));if(!cs.exists()||cs.data().workerId!=SEL)throw 0;
+  await setDoc(doc(db,'cashiers',u.uid),{code,workerId:SEL,workerName:w.name});
+  me={r:'c',uid:u.uid,wid:SEL,name:w.name};LS=0;SEL=null;MSG='';LG=0;relisten();draw()}
+ catch(e){LG=0;MSG='الرمز غير صحيح لهذا الكاشير';if(fresh)signOut(auth).catch(()=>{});draw()}}
+function relisten(){un.forEach(f=>f());un=[];UL=0;CLL=0;if(!me)return;
+ const S=(c,set,after)=>un.push(onSnapshot(query(collection(db,c)),s=>{set(s.docs.map(d=>({id:d.id,...d.data()})));after&&after();draw()},err));
+ S('deon',r=>DEON=r);
+ if(me.r=='v')S('cashierList',r=>CL=r.sort((a,c)=>String(a.name).localeCompare(String(c.name),'ar')));
+ if(me.r=='a'){S('cashierList',r=>CL=r,()=>{CLL=1;sync()});S('users',r=>USERS=r,()=>{UL=1;sync()});S('deonDeleted',r=>DEL=r)}}
+function sync(){if(!UL||!CLL)return;const w=USERS.filter(u=>u.role!='admin'),bt=writeBatch(db);let n=0;
+ w.forEach(u=>{const c=CL.find(x=>x.id==u.id);if(!c||c.name!=u.name){bt.set(doc(db,'cashierList',u.id),{name:u.name});n++}});
+ CL.forEach(c=>{if(!w.some(u=>u.id==c.id)){bt.delete(doc(db,'cashierList',c.id));n++}});if(n)bt.commit().catch(err)}
+
+/* ---------- views ---------- */
+function draw(){const keep=['cc','sq'].map(i=>{const e=$('#'+i);return e?[i,e.value,document.activeElement===e]:null}).filter(Boolean),a=$('#app');
+ if(!me){a.innerHTML=`<div class="lg"><div style="font-size:3rem">🏪</div><h2>دخول المدير</h2>${MSG?`<div class="er">${esc(MSG)}</div>`:''}<input id="le" type="email" placeholder="البريد الإلكتروني" autocomplete="username"><input id="lp" type="password" placeholder="كلمة المرور" autocomplete="current-password"><button class="bt" id="lb">دخول</button></div>`;return}
+ const v=me.r=='v',tabs=me.r=='a'?[['deon','📒 الديون'],['cod','🔑 الكاشيرات'],['del','🗑 المحذوفات']]:[];
+ a.innerHTML=`<header><div class="t">🏪 تلال العالية</div><div class="u">${v?'<button class="h2" data-a="lg">تسجيل الدخول</button>':`<span>👤 ${esc(me.name)}</span><button class="h2" data-a="out">خروج</button>`}</div></header>${v&&LS?loginPanel():''}${tabs.length?`<nav class="tb">${tabs.map(t=>`<button class="${T==t[0]?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join('')}</nav>`:''}<main>${MSG&&!(v&&LS)?`<div class="er" style="margin-bottom:10px">${esc(MSG)}</div>`:''}${me.r=='a'&&T=='cod'?cod():me.r=='a'&&T=='del'?del():deonPage()}</main>`;
+ keep.forEach(([i,val,f])=>{const e=$('#'+i);if(e){e.value=val;if(f)e.focus()}})}
+function loginPanel(){const w=CL.find(x=>x.id==SEL);
+ return `<div class="lp"><button class="cell" data-a="cells"><span>👤 الكاشيرات</span><span>${LS>=2?'▴':'▾'}</span></button>${LS>=2?`<div class="names">${CL.map(n=>`<button class="nm ${SEL==n.id?'on':''}" data-a="pick|${n.id}">${esc(n.name)}</button>`).join('')||'<p class="mu">لا يوجد كاشير مسجّل</p>'}</div>`:''}${LS>=3&&w?`<div class="cg"><div>الكاشير: <b>${esc(w.name)}</b></div><input id="cc" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"><button class="bt" data-a="go">دخول</button>${MSG?`<div class="er">${esc(MSG)}</div>`:''}</div>`:''}</div>`}
+function deonPage(){const q=SQ.trim().toLowerCase(),map={};DEON.forEach(d=>{(map[d.name]=map[d.name]||[]).push(d)});
+ const names=Object.keys(map).filter(n=>!q||n.toLowerCase().includes(q)).sort((a,c)=>a.localeCompare(c,'ar')),c=can();
+ return `${c?`<div class="row2"><button class="bt" data-a="eAdd|">+ إضافة دين</button><button class="bt g" data-a="sNew">+ مورد جديد</button></div>`:''}<input id="sq" class="sq" placeholder="🔍 ابحث باسم المورد..." value="${esc(SQ)}">`+
+ (names.map(n=>{const l=map[n].sort(byDate);return `<div class="cd"><div class="th"><b>🏢 ${esc(n)}</b>${c?`<div class="acts"><button class="bt s g" data-a="supEd|${enc(n)}">✎ المورد</button><button class="bt s r" data-a="supDel|${enc(n)}">🗑 المورد</button></div>`:''}</div>${l.map(d=>`<div class="en"><div><b>${m(d.amount)}</b><br><small>${esc(d.date)}${d.note?' · '+esc(d.note):''}</small></div>${c?`<div class="acts"><button class="bt s g" data-a="eEd|${d.id}">✎ تعديل</button><button class="bt s r" data-a="eDel|${d.id}">🗑 حذف</button></div>`:''}</div>`).join('')}${c?`<button class="bt s" style="margin-top:8px" data-a="eAdd|${enc(n)}">+ دين لهذا المورد</button>`:''}</div>`}).join('')||'<p class="mu">لا توجد ديون</p>')}
+function cod(){const w=USERS.filter(u=>u.role!='admin');return `<button class="bt" data-a="cAdd" style="margin-bottom:12px">+ إضافة كاشير</button><div class="cd tw"><table><tr><th>الكاشير</th><th>الرمز</th><th></th></tr>${w.map(u=>`<tr><td class="n">${esc(u.name)}</td><td><b>${esc(u.cashCode||'—')}</b></td><td><div class="acts"><button class="bt s g" data-a="cCode|${u.id}">تغيير الرمز</button><button class="bt s r" data-a="cDel|${u.id}">🗑</button></div></td></tr>`).join('')||'<tr><td colspan="3">لا يوجد كاشير</td></tr>'}</table></div>`}
+function del(){return `<div class="cd tw"><table><tr><th>المورد</th><th>المبلغ</th><th>التاريخ</th><th>حذفه</th></tr>${DEL.map(d=>`<tr><td class="n">${esc(d.name)}</td><td>${m(d.amount)}</td><td>${esc(d.date)}</td><td>${esc(d.deletedByName||'')}</td></tr>`).join('')||'<tr><td colspan="4">لا توجد محذوفات</td></tr>'}</table></div>`}
+
+/* ---------- actions ---------- */
+async function archive(list){for(let i=0;i<list.length;i+=200){const bt=writeBatch(db);list.slice(i,i+200).forEach(({id,...d})=>{bt.set(doc(db,'deonDeleted',id),{...d,deletedBy:me.uid,deletedByName:me.name,deletedAt:serverTimestamp()});bt.delete(doc(db,'deon',id))});await bt.commit()}}
+document.addEventListener('input',e=>{if(e.target.id=='sq'){SQ=e.target.value;draw()}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'){if(e.target.id=='lp')$('#lb').click();if(e.target.id=='cc')go()}});
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id=='lb'){MSG='';try{await signInWithEmailAndPassword(auth,$('#le').value.trim(),$('#lp').value)}catch(x){MSG='بيانات الدخول غير صحيحة';draw()}return}
+ const d=t.dataset;if(d.t){T=d.t;draw();return}if(!d.a)return;const[a,x]=d.a.split('|'),nm=x?decodeURIComponent(x):'';
+ if(a=='lg'){LS=LS?0:1;SEL=null;MSG='';draw();return}if(a=='cells'){LS=LS>=2?1:2;SEL=null;MSG='';draw();return}if(a=='pick'){SEL=x;LS=3;MSG='';draw();return}if(a=='go'){go();return}if(a=='out'){MSG='';out();return}
+ if(!can())return;if(['cAdd','cCode','cDel'].includes(a)&&me.r!='a')return;
+ const D0=DEON.find(z=>z.id==x),ed=()=>({editedBy:me.uid,editedByName:me.name,editedAt:serverTimestamp()}),names=[...new Set(DEON.map(z=>z.name))];
+ const addForm=(title,pre)=>form(title,[{k:'n',l:'اسم المورد',v:pre,dl:names},{k:'a',l:'المبلغ',t:'number'},{k:'d',l:'التاريخ',t:'date',v:today()},{k:'o',l:'ملاحظة (اختياري)'}],v=>{if(!v.n)return toast('أدخل اسم المورد')&&false;if(!(v.a>0))return toast('أدخل مبلغاً صحيحاً')&&false;return addDoc(collection(db,'deon'),{name:v.n,amount:v.a,date:v.d||today(),note:v.o,createdBy:me.uid,createdByName:me.name,createdAt:serverTimestamp()})});
+ try{
+ if(a=='eAdd')addForm(nm?'إضافة دين - '+nm:'إضافة دين',nm);
+ else if(a=='sNew')addForm('مورد جديد (مثال: المراعي)','');
+ else if(a=='eEd')form('تعديل الدين',[{k:'n',l:'اسم المورد',v:D0.name},{k:'a',l:'المبلغ',t:'number',v:D0.amount},{k:'o',l:'ملاحظة',v:D0.note}],v=>{if(!v.n||!(v.a>=0))return toast('تحقق من البيانات')&&false;const o={name:v.n,amount:v.a,note:v.o,...ed()};if(v.a!=D0.amount){o.date=today();o.prevAmount=D0.amount??null}if(v.n!=D0.name)o.prevName=D0.name??null;return updateDoc(doc(db,'deon',x),o)})
+ else if(a=='eDel'){if(!confirm(+D0.amount>0?'المبلغ أكبر من صفر، هل أنت متأكد من الحذف؟':'هل تريد حذف هذا الدين؟'))return;await archive([D0]);toast('تم الحذف')}
+ else if(a=='supEd')form('تعديل اسم المورد',[{k:'n',l:'الاسم الجديد',v:nm}],async v=>{if(!v.n)return toast('أدخل الاسم')&&false;const l=DEON.filter(z=>z.name==nm);for(let i=0;i<l.length;i+=400){const bt=writeBatch(db);l.slice(i,i+400).forEach(z=>bt.update(doc(db,'deon',z.id),{name:v.n,prevName:nm,...ed()}));await bt.commit()}toast('تم التعديل')})
+ else if(a=='supDel'){const l=DEON.filter(z=>z.name==nm);if(!confirm(`سيتم حذف المورد «${nm}» وجميع ديونه (${l.length}). هل أنت متأكد؟`))return;await archive(l);toast('تم حذف المورد')}
+ else if(a=='cAdd')form('إضافة كاشير',[{k:'n',l:'اسم الكاشير'},{k:'c',l:'رمز من 4 أرقام',n:1}],async v=>{if(!v.n||!/^\d{4}$/.test(v.c))return toast('الاسم ورمز من 4 أرقام مطلوبان')&&false;if((await getDoc(doc(db,'codes',v.c))).exists())return toast('هذا الرمز مستخدم')&&false;const u=doc(collection(db,'users')),bt=writeBatch(db);bt.set(u,{name:v.n,role:'cashier',cashCode:v.c});bt.set(doc(db,'codes',v.c),{code:v.c,workerId:u.id,workerName:v.n});bt.set(doc(db,'cashierList',u.id),{name:v.n});await bt.commit()})
+ else if(a=='cCode'){const u=USERS.find(z=>z.id==x);form('تغيير الرمز - '+esc(u.name),[{k:'c',l:'الرمز الجديد (4 أرقام)',n:1,v:u.cashCode}],async v=>{if(!/^\d{4}$/.test(v.c))return toast('4 أرقام فقط')&&false;if(v.c!=u.cashCode&&(await getDoc(doc(db,'codes',v.c))).exists())return toast('هذا الرمز مستخدم')&&false;const bt=writeBatch(db);if(u.cashCode&&v.c!=u.cashCode)bt.delete(doc(db,'codes',u.cashCode));bt.set(doc(db,'codes',v.c),{code:v.c,workerId:u.id,workerName:u.name});bt.update(doc(db,'users',u.id),{cashCode:v.c});await bt.commit()})}
+ else if(a=='cDel'){const u=USERS.find(z=>z.id==x);if(!confirm('حذف هذا الكاشير؟'))return;const bt=writeBatch(db);if(u.cashCode)bt.delete(doc(db,'codes',u.cashCode));bt.delete(doc(db,'users',u.id));bt.delete(doc(db,'cashierList',u.id));await bt.commit()}
+ }catch(z){err(z)}});
+</script>
+</body>
+</html>
